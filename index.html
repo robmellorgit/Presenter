@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Presenter Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div>
+          <p class="kicker">Live Host Toolkit</p>
+          <h1>Presenter Board</h1>
+          <p class="subtitle">Quick segments to kick off your live stream.</p>
+        </div>
+        <div class="timer" aria-live="polite">
+          <span class="timer__label">Time on segment</span>
+          <strong id="segmentTimer">00:00</strong>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Segment controls">
+        <button id="nextSegmentBtn">Next Segment</button>
+        <button id="shuffleBtn" class="secondary">Shuffle Prompts</button>
+        <button id="resetBtn" class="secondary">Reset Session</button>
+      </section>
+
+      <section class="panel">
+        <h2>Now talking about</h2>
+        <article id="currentSegment" class="segment-card" aria-live="polite"></article>
+      </section>
+
+      <section class="panel">
+        <h2>Up next queue</h2>
+        <ul id="queue" class="queue"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Talking points</h2>
+        <div id="promptList" class="prompt-grid"></div>
+      </section>
+    </main>
+
+    <template id="segmentTemplate">
+      <h3 class="segment-title"></h3>
+      <p class="segment-description"></p>
+      <ul class="segment-prompts"></ul>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
